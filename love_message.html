@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Love You So Much</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #c0392b;
+    --rose-light: #e74c3c;
+    --rose-pale: #f9c6c6;
+    --blush: #fdecea;
+    --gold: #c9a96e;
+    --cream: #fdf6f0;
+    --deep: #2c1a1a;
+  }
+
+  body {
+    background: var(--cream);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    overflow: hidden;
+    position: relative;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    font-size: 18px;
+    transition: transform 0.1s ease;
+  }
+
+  /* Petals */
+  .petal {
+    position: fixed;
+    font-size: 1.4rem;
+    animation: fall linear infinite;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-60px) rotate(0deg); opacity: 0.8; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Background radial glow */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 40%, #fde8e8 0%, #fdf6f0 60%, #f5e6da 100%);
+    z-index: 0;
+  }
+
+  /* Main card */
+  .card {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 3rem 4rem 4rem;
+    max-width: 540px;
+    width: 90%;
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(201,169,110,0.3);
+    border-radius: 4px;
+    box-shadow: 0 30px 80px rgba(192,57,43,0.12), 0 4px 20px rgba(0,0,0,0.05);
+    animation: fadeUp 1.4s cubic-bezier(0.16,1,0.3,1) forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Decorative top line */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  /* SVG Heart */
+  .heart-wrap {
+    margin: 0 auto 1.6rem;
+    width: 140px;
+    height: 140px;
+    position: relative;
+  }
+
+  .heart-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 8px 24px rgba(192,57,43,0.35));
+    animation: heartbeat 1.4s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    14%      { transform: scale(1.13); }
+    28%      { transform: scale(1); }
+    42%      { transform: scale(1.08); }
+    56%      { transform: scale(1); }
+  }
+
+  /* Orbiting mini hearts */
+  .orbit {
+    position: absolute;
+    inset: 0;
+    animation: spin 6s linear infinite;
+  }
+  .orbit-dot {
+    position: absolute;
+    top: 6px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    animation: counter-spin 6s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes counter-spin { to { transform: translateX(-50%) rotate(-360deg); } }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 auto 1.6rem;
+    width: 80%;
+    opacity: 0;
+    animation: fadeIn 1s 1.2s forwards;
+  }
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .divider-line:last-child {
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .divider-icon { color: var(--gold); font-size: 12px; }
+
+  /* Typography */
+  .label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.95rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeIn 1s 0.8s forwards;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 3rem);
+    font-weight: 700;
+    color: var(--rose);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin: 0.5rem 0 0.3rem;
+    opacity: 0;
+    animation: fadeIn 1s 1s forwards;
+    text-shadow: 0 2px 12px rgba(192,57,43,0.2);
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--deep);
+    display: block;
+    font-size: 0.65em;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    margin-top: 4px;
+  }
+
+  .message {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: #6b3a3a;
+    font-style: italic;
+    font-weight: 300;
+    margin: 1.4rem auto 0;
+    max-width: 380px;
+    opacity: 0;
+    animation: fadeIn 1s 1.6s forwards;
+  }
+
+  .signature {
+    margin-top: 2rem;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--rose);
+    font-size: 1.3rem;
+    opacity: 0;
+    animation: fadeIn 1s 2s forwards;
+  }
+
+  .forever {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0;
+    animation: fadeIn 1s 2.3s forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Bottom decoration */
+  .dots {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s 2.5s forwards;
+  }
+  .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--rose-pale);
+  }
+  .dot:nth-child(2) { background: var(--gold); }
+  .dot:nth-child(3) { background: var(--rose-pale); }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor">🌸</div>
+
+<!-- Falling petals (created by JS) -->
+
+<div class="card">
+  <!-- Heart SVG -->
+  <div class="heart-wrap">
+    <svg class="heart-svg" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#e74c3c"/>
+          <stop offset="100%" style="stop-color:#922b21"/>
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <path d="M50 85 C50 85 5 55 5 28 C5 14 16 5 28 5 C36 5 44 10 50 18 C56 10 64 5 72 5 C84 5 95 14 95 28 C95 55 50 85 50 85Z"
+            fill="url(#hg)" filter="url(#glow)"/>
+      <!-- Shine -->
+      <ellipse cx="35" cy="25" rx="10" ry="6" fill="rgba(255,255,255,0.2)" transform="rotate(-30 35 25)"/>
+    </svg>
+
+    <!-- Orbiting hearts -->
+    <div class="orbit">
+      <span class="orbit-dot">🤍</span>
+    </div>
+  </div>
+
+  <p class="label">a message for you</p>
+
+  <h1>I Love You<em>So Much</em></h1>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-icon">✦</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <p class="message">
+    Every moment with you feels like home.<br>
+    You are my favourite person, my greatest adventure,<br>
+    and the reason I smile every single day.
+  </p>
+
+  <div class="signature">— Yours, always ♥</div>
+  <div class="forever">Forever &amp; Always</div>
+
+  <div class="dots">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+</div>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top  = e.clientY + 'px';
+  });
+
+  // Falling petals
+  const petals = ['🌸','🌹','❤️','💕','✨','🌺','💖'];
+  function spawnPetal() {
+    const el = document.createElement('div');
+    el.className = 'petal';
+    el.textContent = petals[Math.floor(Math.random() * petals.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (0.9 + Math.random() * 1.2) + 'rem';
+    const dur = 4 + Math.random() * 5;
+    el.style.animationDuration = dur + 's';
+    el.style.animationDelay = (Math.random() * 3) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), (dur + 3) * 1000);
+  }
+
+  // Spawn petals continuously
+  for(let i = 0; i < 12; i++) spawnPetal();
+  setInterval(spawnPetal, 700);
+
+  // Click to burst hearts
+  document.addEventListener('click', e => {
+    for(let i = 0; i < 6; i++) {
+      const burst = document.createElement('div');
+      burst.style.cssText = `
+        position:fixed; left:${e.clientX}px; top:${e.clientY}px;
+        pointer-events:none; z-index:9998; font-size:${14+Math.random()*14}px;
+        animation: burstOut 0.8s ease-out forwards;
+        --dx:${(Math.random()-0.5)*120}px; --dy:${(Math.random()-1)*120}px;
+      `;
+      burst.textContent = ['💕','❤️','💖','🌸','✨'][Math.floor(Math.random()*5)];
+      document.body.appendChild(burst);
+      setTimeout(() => burst.remove(), 900);
+    }
+  });
+
+  // Inject keyframe for burst
+  const style = document.createElement('style');
+  style.textContent = `@keyframes burstOut {
+    0%   { opacity:1; transform:translate(0,0) scale(1); }
+    100% { opacity:0; transform:translate(var(--dx),var(--dy)) scale(0.3); }
+  }`;
+  document.head.appendChild(style);
+</script>
+</body>
+</html>
